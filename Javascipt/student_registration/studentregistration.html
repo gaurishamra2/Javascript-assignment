@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>Registration Form</title>
+
+    <style>
+        body {
+            background: lightblue;
+            text-align: center;
+            font-family: Arial;
+        }
+
+        form {
+            background: white;
+            width: 300px;
+            margin: auto;
+            padding: 20px;
+        }
+
+        input,
+        select {
+            width: 90%;
+            padding: 7px;
+            margin: 5px;
+        }
+
+        button {
+            background: green;
+            color: white;
+            padding: 8px;
+        }
+    </style>
+
+</head>
+
+<body>
+
+    <form>
+
+        <h2>Student Registration</h2>
+
+        <input id="name" placeholder="Name">
+
+        <input id="email" placeholder="Email">
+
+        <input id="mobile" placeholder="Mobile">
+
+        <input type="password" id="pass" placeholder="Password">
+
+        <input type="password" id="cpass" placeholder="Confirm Password">
+
+
+        <select id="gender">
+            <option>Select Gender</option>
+            <option>Male</option>
+            <option>Female</option>
+        </select>
+
+
+        <select id="city">
+            <option>Select City</option>
+            <option>Pune</option>
+            <option>Mumbai</option>
+        </select>
+
+
+        <button type="button" onclick="check()">Register</button>
+
+        <p id="msg"></p>
+
+    </form>
+
+
+    <script>
+
+        function check() {
+
+            let email = document.getElementById("email").value;
+            let mobile = document.getElementById("mobile").value;
+            let pass = document.getElementById("pass").value;
+            let cpass = document.getElementById("cpass").value;
+
+
+            if (email == "" || mobile == "" || pass == "" || cpass == "")
+                alert("Fill all fields");
+
+            else if (!email.includes("@"))
+                alert("Invalid Email");
+
+            else if (mobile.length != 10)
+                alert("Invalid Mobile");
+
+            else if (pass.length < 8)
+                alert("Password minimum 8 characters");
+
+            else if (pass != cpass)
+                alert("Password not match");
+
+            else
+                document.getElementById("msg").innerHTML = "Registration Successful";
+
+        }
+
+    </script>
+
+</body>
+
+</html>

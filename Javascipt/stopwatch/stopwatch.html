@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>Digital Stopwatch</title>
+
+    <style>
+        body {
+            background: linear-gradient(to right, #74ebd5, #9face6);
+            font-family: Arial;
+            text-align: center;
+        }
+
+        .box {
+            width: 350px;
+            margin: 100px auto;
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0px 0px 10px gray;
+        }
+
+        h2 {
+            color: darkblue;
+        }
+
+        #time {
+            font-size: 40px;
+            font-weight: bold;
+            color: red;
+            margin: 20px;
+        }
+
+        button {
+            padding: 10px 20px;
+            margin: 5px;
+            border: none;
+            border-radius: 5px;
+            color: white;
+            cursor: pointer;
+            font-size: 16px;
+        }
+
+        .start {
+            background: green;
+        }
+
+        .stop {
+            background: red;
+        }
+
+        .reset {
+            background: orange;
+        }
+
+        button:hover {
+            opacity: 0.8;
+        }
+    </style>
+
+</head>
+
+<body>
+
+    <div class="box">
+
+        <h2>Digital Stopwatch</h2>
+
+        <div id="time">00 : 00 : 000</div>
+
+        <button class="start" onclick="start()">Start</button>
+
+        <button class="stop" onclick="stopWatch()">Stop</button>
+
+        <button class="reset" onclick="reset()">Reset</button>
+
+    </div>
+
+    <script>
+
+        let min = 0;
+        let sec = 0;
+        let ms = 0;
+
+        let timer;
+
+        function start() {
+
+            clearInterval(timer);
+
+            timer = setInterval(function () {
+
+                ms++;
+
+                if (ms == 100) {
+                    ms = 0;
+                    sec++;
+                }
+
+                if (sec == 60) {
+                    sec = 0;
+                    min++;
+                }
+
+                document.getElementById("time").innerHTML =
+
+                    String(min).padStart(2, '0') + " : " +
+                    String(sec).padStart(2, '0') + " : " +
+                    String(ms).padStart(3, '0');
+
+            }, 10);
+
+        }
+
+        function stopWatch() {
+
+            clearInterval(timer);
+
+        }
+
+        function reset() {
+
+            clearInterval(timer);
+
+            min = 0;
+            sec = 0;
+            ms = 0;
+
+            document.getElementById("time").innerHTML = "00 : 00 : 000";
+
+        }
+
+    </script>
+
+</body>
+
+</html>

@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>Employee Salary Calculator</title>
+
+    <style>
+        body {
+            background-color: #e0f7fa;
+            font-family: Arial;
+            text-align: center;
+        }
+
+        .box {
+            background: white;
+            width: 350px;
+            margin: 50px auto;
+            padding: 20px;
+            border-radius: 10px;
+        }
+
+        input {
+            padding: 8px;
+            margin: 5px;
+        }
+
+        button {
+            padding: 8px 20px;
+            background: green;
+            color: white;
+            border: none;
+        }
+
+        table {
+            margin: 20px auto;
+            border-collapse: collapse;
+        }
+
+        th,
+        td {
+            border: 1px solid black;
+            padding: 8px;
+        }
+    </style>
+
+</head>
+
+<body>
+
+    <div class="box">
+
+        <h2>Employee Salary Calculator</h2>
+
+        <input type="text" id="name" placeholder="Employee Name"><br>
+
+        <input type="number" id="salary" placeholder="Basic Salary"><br>
+
+        <button onclick="calculate()">Calculate</button>
+
+        <p id="result"></p>
+
+    </div>
+
+
+    <script>
+
+        function calculate() {
+
+            let name = document.getElementById("name").value;
+
+            let salary = Number(document.getElementById("salary").value);
+
+            let hra = salary * 20 / 100;
+            let da = salary * 15 / 100;
+            let pf = salary * 12 / 100;
+
+            let gross = salary + hra + da;
+            let net = gross - pf;
+
+
+            document.getElementById("result").innerHTML =
+
+                "<table>" +
+                "<tr><th>Name</th><th>Gross</th><th>Net</th></tr>" +
+                "<tr><td>" + name + "</td><td>" + gross + "</td><td>" + net + "</td></tr>" +
+                "</table>";
+
+        }
+
+    </script>
+
+</body>
+
+</html>
